@@ -1,7 +1,7 @@
 # Regras para agentes de código
 
-Projeto: agente de atendimento da Empório da Música (desafio técnico Artefact).
-O avaliador mede **raciocínio, clareza e iniciativa**. Simplicidade vence sofisticação.
+Projeto: chatbot-ai, agente de atendimento com IA para a Empório da Música (loja fictícia de instrumentos).
+Prioridade: **raciocínio claro, respostas corretas e código simples**. Simplicidade vence sofisticação.
 
 ## Antes de codar
 1. Leia [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (contratos e convenções), a spec que vai implementar em `docs/specs/` e o PRD dela em `docs/prds/`.
@@ -31,8 +31,7 @@ Ciclo de commits de cada spec (Conventional Commits; o escopo é o módulo):
 Só faça commit quando o autor pedir.
 
 ## Não mexa
-- O frontend, que vive em outro repositório (`../emporio-da-musica-frontend/`). Só o futuro PRD-0002, opcional, toca nele.
-- `../Desafio Técnico AI Engineer 2026/` (material original, fora de qualquer repositório).
+- O frontend, que vive em outro repositório (`../emporio-da-musica-frontend/`).
 - `data/raw/` (cópia fiel dos dados originais; só leitura).
 - `docs/DECISIONS.md` (escrito pelo autor).
 - `.env` e chaves de API.

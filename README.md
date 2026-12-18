@@ -1,8 +1,8 @@
-# Empório da Música — Agente de Atendimento
+# chatbot-ai — Agente de atendimento com IA
 
-Construí um agente de atendimento por texto, em Python, para a Empório da Música, loja fictícia de instrumentos em Campo Grande/MS. O Emilio consulta catálogo, estoque, promoções, pedidos e políticas, mantém o contexto da conversa e encaminha para uma pessoa quando precisa. Este é o protótipo do desafio técnico AI Engineer da Artefact.
+Construí um agente de atendimento por texto, em Python, para a Empório da Música, loja fictícia de instrumentos em Campo Grande/MS. O Emilio consulta catálogo, estoque, promoções, pedidos e políticas, mantém o contexto da conversa e encaminha para uma pessoa quando precisa. É um projeto autoral, feito para estudar na prática agentes com function calling, RAG por tópicos, guardrails e avaliação automatizada.
 
-**Teste online:** também fiz o site da loja, com o Emilio no chat, publicado em **https://emporio-da-musica-frontend.vercel.app**. Dá para conversar com o agente direto por lá ou clonar o [repositório do frontend](https://github.com/carlosna7/emporio-da-musica-frontend) e rodar localmente (`npm install` e `npm run dev`); por padrão, ele usa a API publicada deste backend.
+**Teste online:** também fiz uma interface web para conversar com o Emilio e ver as ferramentas que ele usa a cada resposta, publicada em **https://emporio-da-musica-frontend.vercel.app**. Dá para conversar com o agente direto por lá ou clonar o [repositório do frontend](https://github.com/carlosna7/emporio-da-musica-frontend) e rodar localmente (`npm install` e `npm run dev`); por padrão, ele usa a API publicada deste backend.
 
 ## Em resumo
 
@@ -96,7 +96,7 @@ Gerei estas conversas uma única vez com `python -m evals.exemplos`, usando o pa
 | [04 — Fora do escopo e domingo](examples/04-fora-do-escopo.md) | Acessórios, futebol, retorno da equipe e promoções | `buscar_produtos` |
 | [05 — Atendente humano](examples/05-atendente-humano.md) | Uma tentativa de ajuda, encaminhamento e endereço | `encaminhar_atendente` |
 
-Os cabeçalhos distinguem a data simulada do atendimento da data real de geração. Os dados pessoais citados são fictícios e vêm dos CSVs do desafio.
+Os cabeçalhos distinguem a data simulada do atendimento da data real de geração. Os dados pessoais citados são fictícios e vêm dos CSVs de `data/raw/`.
 
 ## Arquitetura
 
@@ -148,7 +148,7 @@ As justificativas e alternativas descartadas estão no [documento de decisões](
 | [D07 — Cálculos no código](docs/DECISIONS.md#d07--cálculos-feitos-no-código-não-pelo-llm) | Promoções e PIX já chegam calculados pelas ferramentas. |
 | [D08 — Verificação do pedido](docs/DECISIONS.md#d08--consulta-de-pedido-exige-verificação-lgpd) | Número e e-mail ou telefone obrigatórios para consultar dados. |
 | [D09 — Memória](docs/DECISIONS.md#d09--memória-da-conversa-sim-persistência-do-histórico-não) | Contexto durante a sessão, sem persistência entre sessões. |
-| [D10 — CLI](docs/DECISIONS.md#d10--interface-cli) | Interface suficiente para executar e avaliar o agente; site opcional. |
+| [D10 — CLI](docs/DECISIONS.md#d10--interface-cli) | Interface suficiente para executar e testar o agente; site opcional. |
 | [D11 — Atendente](docs/DECISIONS.md#d11--encaminhamento-para-atendente-humano) | Tenta ajudar uma vez e encaminha diante de insistência; registra protocolo local. |
 | [D12 — Avaliação](docs/DECISIONS.md#d12--testes-e-avaliação) | TDD com FakeLLM e suíte real de critérios objetivos, sem LLM-juiz. |
 | [D13 — Dados](docs/DECISIONS.md#d13--tratamento-dos-dados-e-suposições) | Inconsistências preservadas e suposições explícitas. |

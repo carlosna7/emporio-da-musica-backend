@@ -16,11 +16,11 @@ Cliente final da loja, pela CLI (um site é opcional, depois).
 ## Requisitos
 | ID | Requisito | Origem |
 | --- | --- | --- |
-| R1 | Persona alinhada ao tom da loja (Emilio: informal, profissional, acolhedor) | Desafio + manual §7.1 |
-| R2 | Responder com base nos dados e nas políticas, sem inventar | Desafio + manual §7.1 |
-| R3 | Consultar **dados** para preço, estoque, promoção e pedido | Desafio |
-| R4 | Consultar **políticas** para horários, pagamento, troca, frete, garantia | Desafio |
-| R5 | Tratar fora de escopo: acessórios (redirecionar) e assuntos alheios (recusar) | Desafio + manual §1, §7.1 |
+| R1 | Persona alinhada ao tom da loja (Emilio: informal, profissional, acolhedor) | Escopo + manual §7.1 |
+| R2 | Responder com base nos dados e nas políticas, sem inventar | Escopo + manual §7.1 |
+| R3 | Consultar **dados** para preço, estoque, promoção e pedido | Escopo |
+| R4 | Consultar **políticas** para horários, pagamento, troca, frete, garantia | Escopo |
+| R5 | Tratar fora de escopo: acessórios (redirecionar) e assuntos alheios (recusar) | Escopo + manual §1, §7.1 |
 | R6 | Manter contexto dentro da conversa (sem persistir entre sessões) | D09 |
 | R7 | Proteger dados de pedidos (verificação do cliente) | Manual §9 (LGPD), D08 |
 | R8 | Encaminhar para atendente humano quando necessário | Manual §7.3, D11 |
@@ -40,7 +40,7 @@ O agente responde certo (e chamando a ferramenta certa) a:
 
 Esses cenários, e outros, viram casos da suíte de avaliação.
 
-## Entregáveis (do desafio)
+## Entregáveis
 Repositório público com histórico de commits · README (como rodar, decisões, limitações, uso de IA) · 3 a 5 conversas de exemplo em `examples/`.
 
 ## Roadmap de specs

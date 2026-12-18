@@ -8,7 +8,7 @@
 
 ## D01 — Python e ferramental
 - **Decisão:** Python 3.12, com o código em a raiz do repositório e um `pyproject.toml`. Recomendo `uv`, mas `pip install -e .` também funciona.
-- **Por quê:** a única restrição do desafio é Python. O `pyproject` é o padrão atual e funciona com os dois gerenciadores, então quem for avaliar não precisa instalar nada fora do comum.
+- **Por quê:** a única restrição que me impus foi Python. O `pyproject` é o padrão atual e funciona com os dois gerenciadores, então quem for testar não precisa instalar nada fora do comum.
 
 ## D02 — Banco de dados: SQLite
 - **Decisão:** SQLite (`sqlite3`, da biblioteca padrão).
@@ -32,7 +32,7 @@
   | `consultar_politica` | horários, pagamento, troca, frete, garantia, privacidade | `politicas.md` |
   | `encaminhar_atendente` | casos que precisam de uma pessoa (D11) | registro local |
 
-- **Por quê:** o desafio pede que o agente saiba *quando* consultar dados e *quando* consultar políticas. Com function calling essa decisão fica explícita e rastreável: cada chamada aparece no log e nos exemplos. Não usei LangChain nem LangGraph: menos dependências e menos abstração deixam a lógica mais simples.
+- **Por quê:** o agente precisa saber *quando* consultar dados e *quando* consultar políticas. Com function calling essa decisão fica explícita e rastreável: cada chamada aparece no log e nos exemplos. Não usei LangChain nem LangGraph: menos dependências e menos abstração deixam a lógica mais simples.
 - **Descartei:**
   - **Agente text-to-SQL:** fica muito colado ao banco e depende do SQL que o modelo gerar, mesmo com consultas-padrão. Ele poderia errar a consulta ou ler dados de outros clientes.
   - **ReAct em texto** (`Thought / Action / Observation` escrito no prompt): os modelos atuais já raciocinam internamente. Fazer parse de texto é frágil, o "pensamento" pode vazar para o cliente e gasta mais tokens. O function calling entrega o mesmo ciclo de forma estruturada.
@@ -97,7 +97,7 @@
 
 ## D10 — Interface: CLI
 - **Decisão:** a interface oficial é uma **CLI** (`python -m app.cli`): um chat no terminal que mostra quais ferramentas o agente chamou. O histórico fica numa lista em memória enquanto o terminal está aberto.
-- **Por quê:** o desafio pede o agente, não um site ("o foco é o agente funcionando corretamente"). Com a CLI, quem for avaliar clona, coloca a chave e conversa, sem subir servidor nem front. O script que gera as conversas de exemplo usa o mesmo agente.
+- **Por quê:** o foco é o agente, não um site. Com a CLI, quem for testar clona, coloca a chave e conversa, sem subir servidor nem front. O script que gera as conversas de exemplo usa o mesmo agente.
 - **Depois, se sobrar tempo (opcional):** uma API FastAPI sem estado e o front Next.js, aproveitando o layout que já existe. O navegador guardaria a conversa no `localStorage` e enviaria as últimas mensagens a cada pergunta, então nada fica salvo no servidor. A chave do LLM fica sempre no backend e o Next chama a API pelo servidor.
 
 ## D11 — Encaminhamento para atendente humano
@@ -167,13 +167,13 @@ A ingestão normaliza os tipos (preço → número, estoque → inteiro, `specs`
 - Limites no backend (tamanho de mensagem, iterações) e rate-limit por IP no proxy do Next.
 
 ## D16 — Repositório
-- Os dados necessários (CSVs + `políticas_da_loja.pdf`) são copiados para `data/raw/` com nomes simples (sem espaços nem acentos). O material original do desafio fica fora do repositório, porque contém o PDF do enunciado da empresa.
+- Os dados necessários (CSVs + `políticas_da_loja.pdf`) são copiados para `data/raw/` com nomes simples (sem espaços nem acentos). O material original fica fora do repositório.
 - O histórico de commits segue o ciclo de cada spec (Conventional Commits):
   1. `docs:` a spec escrita e aprovada;
   2. `test:` os testes da spec, ainda falhando (*red*);
   3. `feat:` a implementação que faz os testes passarem (*green*), com a spec marcada como implementada;
   4. `fix:` / `refactor:` ajustes que vierem da revisão, se houver.
-- **Por quê:** o desafio pede histórico com progresso real. Separar o commit de teste do commit de código deixa o TDD visível no próprio histórico, sem precisar acreditar na minha palavra.
+- **Por quê:** quero um histórico com progresso real. Separar o commit de teste do commit de código deixa o TDD visível no próprio histórico, sem precisar acreditar na minha palavra.
 
 ## D17 — Uso de assistentes de código
 - **Planejamento e documentos** (PRD, decisões, specs): Claude Opus, como par de discussão. Eu levo as dúvidas e as ideias (inclusive sugestões de outro assistente, o ChatGPT), avalio as opções e decido. Este arquivo registra essas decisões.

@@ -1,7 +1,7 @@
 # Arquitetura — contexto técnico para agentes de código
 
 > Este arquivo diz **como** o sistema é montado: contratos, esquemas e convenções.
-> O **porquê** de cada escolha está em [DECISIONS.md](DECISIONS.md), escrito pelo autor para os avaliadores.
+> O **porquê** de cada escolha está em [DECISIONS.md](DECISIONS.md), escrito pelo autor.
 > Se uma spec contradisser este arquivo, pare e pergunte.
 
 ## 1. Visão geral
@@ -22,7 +22,7 @@ usuário ─▶ CLI (app/cli.py) ─▶ Agente.responder(historico, mensagem)
 ## 2. Layout
 
 ```
-emporio-da-musica-backend/   # raiz do repositório
+chatbot-ai/                  # raiz do repositório
   AGENTS.md  CLAUDE.md  README.md
   docs/                     # DECISIONS, ARCHITECTURE, prds/, specs/
   pyproject.toml            # deps: fastapi, openai, python-dotenv; extras [anthropic], [gemini]; dev: httpx, pytest, ruff, uvicorn
@@ -58,7 +58,7 @@ emporio-da-musica-backend/   # raiz do repositório
   api/index.py              # entrada da Vercel: app = criar_app()
   logs/                     # fora do git
   tests/
-  examples/                 # conversas de exemplo (entregável do desafio)
+  examples/                 # conversas de exemplo
 ```
 
 ## 3. Configuração (`.env`)

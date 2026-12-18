@@ -5,7 +5,7 @@
 - **Depende de:** SPEC-0004 (`criar_agente`, `Agente.responder`, `Resposta`). Usa `criar_banco` e `conectar` da SPEC-0001 e `LLMError` da SPEC-0003.
 
 ## 1. Objetivo
-`python -m app.cli` abre um chat no terminal com o Emilio. É a interface oficial ([D10](../DECISIONS.md#d10--interface-cli)): o avaliador clona, cria o `.env` com a chave e conversa. A CLI guarda o histórico numa lista em memória ([D09](../DECISIONS.md#d09--memória-da-conversa-sim-persistência-do-histórico-não)) e mostra, a cada resposta, quais ferramentas o agente consultou.
+`python -m app.cli` abre um chat no terminal com o Emilio. É a interface oficial ([D10](../DECISIONS.md#d10--interface-cli)): quem for testar clona, cria o `.env` com a chave e conversa. A CLI guarda o histórico numa lista em memória ([D09](../DECISIONS.md#d09--memória-da-conversa-sim-persistência-do-histórico-não)) e mostra, a cada resposta, quais ferramentas o agente consultou.
 Atende `PRD-0001/R6` (contexto dentro da conversa) e torna visíveis `R3`/`R4` (dados × políticas) e `R9` (tokens e custo, com `--debug`, [D14](../DECISIONS.md#d14--custo-e-observabilidade)).
 
 ## 2. Escopo
@@ -98,7 +98,7 @@ Emilio: Até mais! Quando precisar, é só chamar.
 ### 3.4 Banco, montagem e erros
 **`abrir_banco(caminho, escrever)`:** se `caminho` não existe → `escrever(CRIANDO_BANCO)` e `criar_banco(destino=caminho)`. Depois, sempre `return conectar(caminho)` (somente leitura). Passar `caminho` explicitamente a ambas (o padrão de `conectar` é fixado na definição e não enxerga `monkeypatch`).
 
-Por que criar sozinho, e não mandar rodar `python -m app.ingest` e sair com 1: o banco é um artefato derivado (fora do git) e determinístico dos CSVs de `data/raw/`, leva menos de 1 s, e só é criado quando falta (nunca sobrescreve). É um comando a menos para o avaliador, sem esconder nada: a mensagem aparece na tela. `python -m app.ingest` continua sendo o jeito de recriar.
+Por que criar sozinho, e não mandar rodar `python -m app.ingest` e sair com 1: o banco é um artefato derivado (fora do git) e determinístico dos CSVs de `data/raw/`, leva menos de 1 s, e só é criado quando falta (nunca sobrescreve). É um comando a menos para quem testa, sem esconder nada: a mensagem aparece na tela. `python -m app.ingest` continua sendo o jeito de recriar.
 
 **`configurar_utf8()`:** para cada fluxo em `(sys.stdin, sys.stdout, sys.stderr)`, se `isinstance(fluxo, io.TextIOWrapper)`, `fluxo.reconfigure(encoding="utf-8", errors="replace")`. Chamada só dentro de `main()`, nunca no import. Motivo: no Windows, quando a saída não é o console nativo (Git Bash/mintty, redirecionamento), o Python usa a página de código local e os acentos saem errados; `errors="replace"` evita que um caractere estranho na entrada derrube a sessão.
 
@@ -225,7 +225,7 @@ Commits seguindo o ciclo da spec (AGENTS.md, D16). Antes de cada commit: `pytest
 ## 8. Riscos e pontos em aberto
 
 **Decisões desta spec (confirmar na revisão):**
-1. **Linha de ferramentas sempre ligada, sem `--sem-ferramentas`.** É o que a D10 promete e o que o avaliador quer ver (quando o agente consulta dados × políticas); uma flag para escondê-la seria código sem uso. A única flag é `--debug`.
+1. **Linha de ferramentas sempre ligada, sem `--sem-ferramentas`.** É o que a D10 promete e o que interessa ver (quando o agente consulta dados × políticas); uma flag para escondê-la seria código sem uso. A única flag é `--debug`.
 2. **Resumo da sessão só com `--debug`.** Mostrar custo ao "cliente" no modo normal destoa do chat; quem avalia custo usa `--debug` (anunciado no README) ou o `llm_calls.jsonl`.
 3. **`/nova` adotado:** permite testar cenários diferentes (ex.: com e sem memória) sem reabrir o terminal. Não recria o agente, então a hora do prompt continua a da abertura (mesma limitação da SPEC-0004 §8-5).
 4. **Comando desconhecido não vai ao LLM:** um `/ajuda` ou um `/nova` digitado errado (ex.: `/nvoa`) não gasta chamada; a CLI só repete `COMANDOS`. Efeito colateral aceito: uma mensagem do cliente que comece com `/` também não é enviada.

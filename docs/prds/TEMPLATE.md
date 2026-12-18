@@ -21,7 +21,7 @@ IDs fixos (`R1`, `R2`…), únicos dentro do PRD. As specs citam como `PRD-NNNN/
 
 | ID | Requisito | Origem |
 | --- | --- | --- |
-| R1 | | desafio, manual §x, decisão Dxx |
+| R1 | | escopo, manual §x, decisão Dxx |
 
 ## Fora do escopo
 O que explicitamente não será feito neste PRD.

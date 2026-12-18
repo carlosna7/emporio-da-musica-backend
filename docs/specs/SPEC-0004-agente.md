@@ -53,7 +53,7 @@ def agora_da_loja(config: Config) -> datetime: ...
 
 `agora_da_loja` devolve um `datetime` **sem fuso** no horário da loja:
 - `config.agora_fixo` definido → ele mesmo. Testes, avaliação e exemplos ficam reprodutíveis.
-- Senão → `datetime.now(FUSO_LOJA).replace(tzinfo=None)`. Fuso fixo da stdlib: o avaliador pode estar em outro fuso, e `zoneinfo` no Windows exigiria o pacote `tzdata` (dependência nova).
+- Senão → `datetime.now(FUSO_LOJA).replace(tzinfo=None)`. Fuso fixo da stdlib: quem roda pode estar em outro fuso, e `zoneinfo` no Windows exigiria o pacote `tzdata` (dependência nova).
 
 ### 3.2a `app/horario.py`
 Função pura, sem relógio nem arquivo: decidir se a loja está aberta e quando a equipe volta é conta de calendário, e o D07 manda fazer contas no código. Com isso o modelo não precisa saber que 02/11 é Finados nem calcular o próximo dia útil.
